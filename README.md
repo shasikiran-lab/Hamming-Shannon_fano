@@ -1,75 +1,67 @@
+Huffman-Shannon_fano
+Aim:
+Consider a discrete memoryless source with symbols and statistics {0.125, 0.0625, 0.25, 0.0625, 0.125, 0.125, 0.25} for its output. Apply the Huffman and Shannon-Fano to this source. Show that by drawing the tree diagram, and Calculate the average code word length, entropy, variance, redundancy, and efficiency.
 
-clc;
-clear;
-close;
+Tools Required:
+Python with NumPy and SciPy libraries, Google Colab.
 
-// Input sequence
-x = [1 1 1 1 1 1 1 1];
-N = length(x);
+PROGRAM:
+# Huffman and Shannon-Fano Coding
+import numpy as np
+import math 
 
-// Initialize
-X = x;
-M = N;
+L  = 0
+hs = 0
+p = []
+lk = []
+n = int(input("Enter the number of Samples: "))
 
-// DIF FFT Calculation
-while M >= 2
+for i in range(n): 
+    pr = float(input(f"Enter the probability of sample {i + 1}: "))  
+    p.append(pr)
 
-    L = M / 2;
+for j in range(n): 
+    l = float(input(f"Enter the length of sample {j + 1}: "))  
+    lk.append(l)
 
-    for k = 0:M:N-1
+# Average Codeword Length
+for k in range(n):
+    Avg1 = p[k] * lk[k]
+    L += Avg1
 
-        for n = 0:L-1
+# Entropy Calculation
+for k in range(n):
+    e = p[k] * math.log(1 / p[k], 2)
+    hs += e
+hs = round(hs, 3)
 
-            a = X(k+n+1);
-            b = X(k+n+L+1);
+# Efficiency Calculation
+eff = round(hs / L, 3)
 
-            W = exp(-%i * 2 * %pi * n / M);
+# Redundancy Calculation
+red = round(1 - eff, 3)
 
-            X(k+n+1) = a + b;
-            X(k+n+L+1) = (a-b) * W;
+# Variance Calculation
+var = 0
+for k in range(n):
+    var1 = p[k] * (lk[k] - L) ** 2
+    var += var1
+var = round(var, 3)
 
-        end
-    end
+print(f"Average Codeword Length: {L}")
+print(f"Entropy: {hs}")
+print(f"Efficiency: {eff}")
+print(f"Redundancy: {red}")
+print(f"Variance: {var}")
 
-    M = M / 2;
+CALCULATION:
+WhatsApp Image 2025-09-29 at 8 32 22 AM
 
-end
+WhatsApp Image 2025-09-29 at 8 32 47 AM
 
-// Bit reversal
-Y = zeros(1,N);
-bits = log2(N);
+WhatsApp Image 2025-09-29 at 8 33 08 AM
 
-for k = 0:N-1
-
-    r = 0;
-    temp = k;
-
-    for j = 1:bits
-        r = 2*r + modulo(temp,2);
-        temp = floor(temp/2);
-    end
-
-    Y(r+1) = X(k+1);
-
-end
-
-// Display results
-disp("Input Sequence:");
-disp(x);
-
-disp("DFT Output:");
-disp(Y);
-
-disp("Magnitude:");
-disp(abs(Y));
-
-disp("Phase:");
-disp(angle(Y));
-
-// Plot magnitude spectrum
-scf(1);
-plot2d3(0:N-1, abs(Y));
-
-xtitle("Eight Point DFT using DIF FFT", ...
-       "Frequency Index (k)", ...
-       "Magnitude |X(k)|");
+OUTPUT:
+image
+RESULTS:
+The Huffman and Shannon-Fano coding techniques have been successfully applied to the given source. The average codeword length, entropy, variance, redundancy, and efficiency have been computed.
