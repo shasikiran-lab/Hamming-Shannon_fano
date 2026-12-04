@@ -1,11 +1,15 @@
-Huffman-Shannon_fano
-Aim:
-Consider a discrete memoryless source with symbols and statistics {0.125, 0.0625, 0.25, 0.0625, 0.125, 0.125, 0.25} for its output. Apply the Huffman and Shannon-Fano to this source. Show that by drawing the tree diagram, and Calculate the average code word length, entropy, variance, redundancy, and efficiency.
+# Huffman-Shannon_fano
+# Aim:
+Consider a discrete memoryless source with symbols and statistics {0.125, 0.0625, 0.25, 0.0625, 0.125, 0.125, 0.25} for its output. 
+Apply the Huffman and Shannon-Fano to this source. 
+Show that by drawing the tree diagram, and 
+Calculate the average code word length, entropy, variance, redundancy, and efficiency.
+# Tools Required:
 
-Tools Required:
 Python with NumPy and SciPy libraries, Google Colab.
 
-PROGRAM:
+## PROGRAM: 
+```
 # Huffman and Shannon-Fano Coding
 import numpy as np
 import math 
@@ -54,14 +58,21 @@ print(f"Efficiency: {eff}")
 print(f"Redundancy: {red}")
 print(f"Variance: {var}")
 
-CALCULATION:
-WhatsApp Image 2025-09-29 at 8 32 22 AM
+```
+## CALCULATION: 
 
-WhatsApp Image 2025-09-29 at 8 32 47 AM
+![WhatsApp Image 2025-09-29 at 8 32 22 AM](https://github.com/user-attachments/assets/5e3a6e4c-8671-4912-bd64-cd9f0c6fe07d)
 
-WhatsApp Image 2025-09-29 at 8 33 08 AM
 
-OUTPUT:
-image
-RESULTS:
-The Huffman and Shannon-Fano coding techniques have been successfully applied to the given source. The average codeword length, entropy, variance, redundancy, and efficiency have been computed.
+![WhatsApp Image 2025-09-29 at 8 32 47 AM](https://github.com/user-attachments/assets/dd4ea952-8d5a-4bbf-820b-c162807cbdd4)
+
+
+![WhatsApp Image 2025-09-29 at 8 33 08 AM](https://github.com/user-attachments/assets/ca4a2c9a-ce40-4da8-810a-9f544ce483fb)
+
+
+## OUTPUT:
+
+<img width="468" height="454" alt="image" src="https://github.com/user-attachments/assets/8520adb5-808a-48cc-b22e-5c40a55293b2" />
+
+## RESULTS: 
+ The Huffman and Shannon-Fano coding techniques have been successfully applied to the given source. The average codeword length, entropy, variance, redundancy, and efficiency have been computed.
